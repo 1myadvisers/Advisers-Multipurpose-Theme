@@ -115,7 +115,8 @@ function advisers_multipurpose_security_headers() {
 
 	$headers = array(
 		'X-Content-Type-Options' => 'nosniff',
-		'X-Frame-Options'        => 'SAMEORIGIN',
+		// No X-Frame-Options / frame-ancestors (1.4.3): it blocked the site
+		// from loading inside the WordPress.org theme preview frame.
 		'Referrer-Policy'        => 'strict-origin-when-cross-origin',
 		'Permissions-Policy'     => 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
 	);

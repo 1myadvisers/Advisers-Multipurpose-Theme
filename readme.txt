@@ -100,6 +100,11 @@ This theme does not bundle any third-party fonts, icon fonts/libraries, images, 
 
 == Changelog ==
 
+= 1.4.3 =
+* Fix: the theme preview on WordPress.org showed a blank "page not available" icon. The theme sent an "X-Frame-Options: SAMEORIGIN" header, which stops the site from loading inside the preview frame. That header is no longer sent; the other security headers are unchanged.
+* Fix: added the required index.php main template.
+* New: starter content for fresh sites and theme previews - a Home page built from the theme's Hero, Features, Testimonials and Call To Action patterns, About, Contact and Blog pages, primary and footer menus and sample widgets.
+
 = 1.4.2 =
 * Theme Check: removed head clean-up from the theme (plugin territory), replaced base64 with hex in the secrets helper, fixed WordPress capitalisation, added alignment/caption/gallery/sticky/bypostauthor classes and two registered block styles.
 * Security: new inc/security.php - removes generator/RSD/WLW/shortlink output, disables XML-RPC, blocks anonymous user enumeration, generic login errors, safe security headers (nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy, HSTS on HTTPS), and libsodium encrypt/decrypt helpers for secrets (keys belong in wp-config.php). All behaviours can be disabled with filters.

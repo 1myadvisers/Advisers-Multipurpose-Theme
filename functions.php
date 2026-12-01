@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Keep the version in one place so stylesheet/script cache-busting remains
  * predictable across the entire theme.
  */
-define( 'ADVISERS_MULTIPURPOSE_VERSION', '1.4.2' );
+define( 'ADVISERS_MULTIPURPOSE_VERSION', '1.4.3' );
 define( 'ADVISERS_MULTIPURPOSE_DIR', get_template_directory() );
 define( 'ADVISERS_MULTIPURPOSE_URI', get_template_directory_uri() );
 
@@ -125,6 +125,17 @@ function advisers_multipurpose_setup() {
 	);
 
 	/*
+	 * Starter content.
+	 *
+	 * Shown only on a fresh site (for example a new install, a theme
+	 * preview or the Customizer "Live Preview"), so visitors immediately see
+	 * a complete front page built from the theme's own block patterns. It is
+	 * never applied to a site that already has content unless the user
+	 * publishes it from the Customizer.
+	 */
+	add_theme_support( 'starter-content', advisers_multipurpose_get_starter_content() );
+
+	/*
 	 * Content width for embeds and oEmbed.
 	 */
 	if ( ! isset( $GLOBALS['content_width'] ) ) {
@@ -132,6 +143,90 @@ function advisers_multipurpose_setup() {
 	}
 }
 add_action( 'after_setup_theme', 'advisers_multipurpose_setup' );
+
+/**
+ * Starter content definition.
+ *
+ * Uses core placeholder items wherever WordPress provides one, and the
+ * theme's own registered block patterns for the front page sections.
+ *
+ * @return array
+ */
+function advisers_multipurpose_get_starter_content() {
+
+	$front_page_content = implode(
+		"\n\n",
+		array(
+			'<!-- wp:pattern {"slug":"advisers-multipurpose/hero"} /-->',
+			'<!-- wp:pattern {"slug":"advisers-multipurpose/features-grid"} /-->',
+			'<!-- wp:pattern {"slug":"advisers-multipurpose/testimonials"} /-->',
+			'<!-- wp:pattern {"slug":"advisers-multipurpose/cta-band"} /-->',
+		)
+	);
+
+	$starter_content = array(
+		'widgets'     => array(
+			'sidebar-primary' => array(
+				'search',
+				'text_about',
+			),
+			'footer-1'        => array(
+				'text_business_info',
+			),
+			'footer-2'        => array(
+				'text_about',
+			),
+			'footer-3'        => array(
+				'search',
+			),
+		),
+
+		'posts'       => array(
+			'front' => array(
+				'post_type'    => 'page',
+				'post_title'   => _x( 'Home', 'Theme starter content', 'advisers-multipurpose' ),
+				'post_content' => $front_page_content,
+			),
+			'about',
+			'contact',
+			'blog',
+		),
+
+		'options'     => array(
+			'show_on_front'  => 'page',
+			'page_on_front'  => '{{front}}',
+			'page_for_posts' => '{{blog}}',
+		),
+
+		'nav_menus'   => array(
+			'primary' => array(
+				'name'  => __( 'Primary Menu', 'advisers-multipurpose' ),
+				'items' => array(
+					'link_home',
+					'page_about',
+					'page_blog',
+					'page_contact',
+				),
+			),
+			'footer'  => array(
+				'name'  => __( 'Footer Menu', 'advisers-multipurpose' ),
+				'items' => array(
+					'link_home',
+					'page_about',
+					'page_contact',
+				),
+			),
+		),
+	);
+
+	/**
+	 * Filters the theme's starter content.
+	 *
+	 * @param array $starter_content Starter content definition.
+	 */
+	return apply_filters( 'advisers_multipurpose_starter_content', $starter_content );
+}
+
 
 /**
  * Register widget areas.
