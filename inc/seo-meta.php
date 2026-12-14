@@ -89,6 +89,16 @@ function advisers_multipurpose_seo_plugin_active() {
 		return true;
 	}
 
+	/*
+	 * SEO Performers.
+	 */
+	if (
+		defined( 'SEOPERF_VERSION' ) ||
+		class_exists( 'Seoperf_SEO' )
+	) {
+		return true;
+	}
+
 	return false;
 }
 
@@ -405,7 +415,7 @@ function advisers_multipurpose_seo_frontend_policy() {
 /**
  * Print a meta description, Open Graph / Twitter tags and basic JSON-LD.
  *
- * Skipped entirely when Rank Math, Yoast, AIOSEO, SEOPress or similar is
+ * Skipped entirely when Rank Math, Yoast, AIOSEO, SEOPress, SEO Performers or similar is
  * active, so metadata is never duplicated.
  *
  * @return void

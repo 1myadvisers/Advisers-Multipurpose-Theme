@@ -100,6 +100,9 @@ This theme does not bundle any third-party fonts, icon fonts/libraries, images, 
 
 == Changelog ==
 
+= 1.4.4 =
+* Fix: the theme's fallback SEO tags (description, Open Graph, Twitter) are now switched off when SEO Performers is active, so pages no longer print a second, generic set of tags and SEO Performers can use each page's real title and description.
+
 = 1.4.3 =
 * Fix: the theme preview on WordPress.org showed a blank "page not available" icon. The theme sent an "X-Frame-Options: SAMEORIGIN" header, which stops the site from loading inside the preview frame. That header is no longer sent; the other security headers are unchanged.
 * Fix: added the required index.php main template.

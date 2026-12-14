@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Keep the version in one place so stylesheet/script cache-busting remains
  * predictable across the entire theme.
  */
-define( 'ADVISERS_MULTIPURPOSE_VERSION', '1.4.3' );
+define( 'ADVISERS_MULTIPURPOSE_VERSION', '1.4.4' );
 define( 'ADVISERS_MULTIPURPOSE_DIR', get_template_directory() );
 define( 'ADVISERS_MULTIPURPOSE_URI', get_template_directory_uri() );
 
